@@ -1,7 +1,5 @@
-"""
-Vercel Python Serverless Function for Candy AutoMart REST API (/api/*)
-"""
 import json
+import mimetypes
 import os
 import sys
 from http.server import BaseHTTPRequestHandler
@@ -11,7 +9,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from backend import db  # noqa: E402
+from backend import db
 
 _DB_INITIALIZED = False
 
@@ -35,6 +33,45 @@ class handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _serve_static(self, req_path):
+        clean_path = req_path.lstrip("/") or "index.html"
+        candidates = [
+            os.path.join(ROOT_DIR, clean_path),
+            os.path.join(ROOT_DIR, "public", clean_path),
+            os.path.join(ROOT_DIR, "frontend", clean_path),
+        ]
+        target_file = None
+        for candidate in candidates:
+            real_path = os.path.realpath(candidate)
+            if real_path.startswith(os.path.realpath(ROOT_DIR)) and os.path.isfile(real_path):
+                target_file = real_path
+                break
+
+        if not target_file:
+            for fallback in ("index.html", os.path.join("public", "index.html"), os.path.join("frontend", "index.html")):
+                fb_path = os.path.join(ROOT_DIR, fallback)
+                if os.path.isfile(fb_path):
+                    target_file = fb_path
+                    break
+
+        if not target_file:
+            return self._send_json({"ok": False, "error": "index.html not found"}, 404)
+
+        mime_type, _ = mimetypes.guess_type(target_file)
+        if not mime_type:
+            mime_type = "application/octet-stream"
+        if mime_type.startswith("text/") or mime_type in ("application/javascript", "application/json"):
+            mime_type += "; charset=utf-8"
+
+        with open(target_file, "rb") as f:
+            content = f.read()
+
+        self.send_response(200)
+        self.send_header("Content-Type", mime_type)
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        self.wfile.write(content)
+
     def _read_json_body(self):
         length = int(self.headers.get("Content-Length", 0))
         if length <= 0:
@@ -49,9 +86,13 @@ class handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        _ensure_db()
         parsed = urlparse(self.path)
         path = parsed.path
+
+        if not path.startswith("/api/"):
+            return self._serve_static(path)
+
+        _ensure_db()
 
         if path == "/api/health":
             return self._send_json({"ok": True, "service": "Candy AutoMart Backend (Vercel + SQLite)"})
