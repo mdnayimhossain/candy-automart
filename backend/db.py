@@ -30,8 +30,6 @@ def _load_seed_from_js():
     with open(catalog_js, "r", encoding="utf-8") as f:
         text = f.read()
 
-    # Use a tiny safe Node-free parse? No, catalog.js has JS object syntax.
-    # Let's maintain a clean JSON seed or parse via python? Better: store canonical seed in backend/seed_data.json!
     return None
 
 
@@ -130,7 +128,7 @@ def init_db():
             "telegramUrl": "https://t.me/+8801642470613",
         }
         cur.executemany(
-            "INSERT INTO store_settings (key, value) VALUES (?, ?)",
+            "INSERT OR IGNORE INTO store_settings (key, value) VALUES (?, ?)",
             list(defaults.items()),
         )
         conn.commit()
@@ -146,7 +144,7 @@ def init_db():
             for idx, item in enumerate(items):
                 cur.execute(
                     """
-                    INSERT INTO products (
+                    INSERT OR IGNORE INTO products (
                         id, type, car_category, category, name, price, original_price,
                         discount, rating, reviews, sold, stock, flash_sale, flash_sold_percent,
                         badge, image, variants_json, specs_json, description, created_at
