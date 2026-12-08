@@ -13,10 +13,14 @@ if ROOT_DIR not in sys.path:
 
 from backend import db  # noqa: E402
 
+_DB_INITIALIZED = False
+
 
 def _ensure_db():
-    if not os.path.exists(db.DB_PATH):
+    global _DB_INITIALIZED
+    if not _DB_INITIALIZED or not os.path.exists(db.DB_PATH):
         db.init_db()
+        _DB_INITIALIZED = True
 
 
 class handler(BaseHTTPRequestHandler):
