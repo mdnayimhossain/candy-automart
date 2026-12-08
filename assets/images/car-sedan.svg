@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f5f6fa"/>
+      <stop offset="100%" stop-color="#e9ecf4"/>
+    </radialGradient>
+    <radialGradient id="darkStudio" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#252936"/>
+      <stop offset="60%" stop-color="#141720"/>
+      <stop offset="100%" stop-color="#0b0d13"/>
+    </radialGradient>
+    <linearGradient id="candyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7e33"/>
+      <stop offset="50%" stop-color="#f85606"/>
+      <stop offset="100%" stop-color="#c93600"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="40%" stop-color="#94a3b8"/>
+      <stop offset="70%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="darkMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="pearlWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#0f172a" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="rgbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f85606"/>
+      <stop offset="33%" stop-color="#ec4899"/>
+      <stop offset="66%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <pattern id="carbonPattern" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#18181b"/>
+      <rect width="4" height="4" fill="#27272a"/>
+      <rect x="4" y="4" width="4" height="4" fill="#27272a"/>
+      <path d="M0 4 L4 0 M4 8 L8 4" stroke="#3f3f46" stroke-width="0.6"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="glowOrange" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+
+  <rect width="640" height="420" fill="url(#studioBg)"/>
+  <ellipse cx="320" cy="332" rx="255" ry="22" fill="#0f172a" opacity="0.2"/>
+  <g transform="translate(30, 88)" filter="url(#softShadow)">
+    <path d="M40 160 Q48 122 118 112 L212 58 Q290 40 385 52 L482 108 Q550 118 564 150 L566 184 Q550 198 518 198 L68 198 Q36 196 40 160 Z" fill="url(#pearlWhite)" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M134 110 L218 65 Q292 48 370 60 L452 110 Z" fill="url(#glassGrad)"/>
+    <line x1="292" y1="58" x2="284" y2="110" stroke="#1e293b" stroke-width="6"/>
+    <path d="M485 130 L552 135 L538 148 L482 142 Z" fill="#38bdf8" filter="url(#glowCyan)"/>
+    <path d="M44 142 L74 136 L76 152 L44 155 Z" fill="#ef4444"/>
+    <path d="M85 162 Q290 166 530 154" stroke="#94a3b8" stroke-width="2.5" fill="none"/>
+    
+    <g>
+      <circle cx="148" cy="188" r="45" fill="#111827"/>
+      <circle cx="148" cy="188" r="37" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+      <circle cx="148" cy="188" r="32" fill="#0f172a"/>
+      <line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(0 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(36 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(72 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(108 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(144 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(180 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(216 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(252 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(288 148 188)"/><line x1="148" y1="188" x2="148" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(324 148 188)"/>
+      <circle cx="148" cy="188" r="11.700000000000001" fill="#f85606" opacity="0.85"/>
+      <circle cx="148" cy="188" r="8.1" fill="url(#metalGrad)"/>
+    </g>
+    
+    
+    <g>
+      <circle cx="458" cy="188" r="45" fill="#111827"/>
+      <circle cx="458" cy="188" r="37" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+      <circle cx="458" cy="188" r="32" fill="#0f172a"/>
+      <line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(0 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(36 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(72 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(108 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(144 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(180 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(216 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(252 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(288 458 188)"/><line x1="458" y1="188" x2="458" y2="153" stroke="url(#metalGrad)" stroke-width="4" stroke-linecap="round" transform="rotate(324 458 188)"/>
+      <circle cx="458" cy="188" r="11.700000000000001" fill="#f85606" opacity="0.85"/>
+      <circle cx="458" cy="188" r="8.1" fill="url(#metalGrad)"/>
+    </g>
+    
+  </g>
+
+</svg>

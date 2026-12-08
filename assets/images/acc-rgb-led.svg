@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f5f6fa"/>
+      <stop offset="100%" stop-color="#e9ecf4"/>
+    </radialGradient>
+    <radialGradient id="darkStudio" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#252936"/>
+      <stop offset="60%" stop-color="#141720"/>
+      <stop offset="100%" stop-color="#0b0d13"/>
+    </radialGradient>
+    <linearGradient id="candyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7e33"/>
+      <stop offset="50%" stop-color="#f85606"/>
+      <stop offset="100%" stop-color="#c93600"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="40%" stop-color="#94a3b8"/>
+      <stop offset="70%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="darkMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="pearlWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#0f172a" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="rgbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f85606"/>
+      <stop offset="33%" stop-color="#ec4899"/>
+      <stop offset="66%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <pattern id="carbonPattern" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#18181b"/>
+      <rect width="4" height="4" fill="#27272a"/>
+      <rect x="4" y="4" width="4" height="4" fill="#27272a"/>
+      <path d="M0 4 L4 0 M4 8 L8 4" stroke="#3f3f46" stroke-width="0.6"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="glowOrange" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowCyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+
+  <rect width="500" height="500" fill="url(#darkStudio)"/>
+  <circle cx="250" cy="250" r="160" fill="#8b5cf6" opacity="0.16" filter="url(#glowCyan)"/>
+  <path d="M60 300 C140 120, 340 120, 440 270" fill="none" stroke="url(#rgbGrad)" stroke-width="14" stroke-linecap="round" filter="url(#glowCyan)"/>
+  <path d="M80 350 C180 220, 330 230, 420 340" fill="none" stroke="url(#rgbGrad)" stroke-width="9" stroke-linecap="round" filter="url(#glowOrange)"/>
+  <!-- Control Module -->
+  <rect x="195" y="295" width="110" height="68" rx="12" fill="#1e293b" stroke="url(#rgbGrad)" stroke-width="3" filter="url(#softShadow)"/>
+  <circle cx="250" cy="329" r="16" fill="url(#rgbGrad)"/>
+  <text x="250" y="334" font-family="sans-serif" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">RGB</text>
+
+</svg>

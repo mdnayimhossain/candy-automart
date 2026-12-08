@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candy AutoMart — Cars, Car Accessories &amp; Custom Decorations</title>
+  <meta
+    name="description"
+    content="Candy AutoMart by MD. Nayim Hossain — Buy verified cars (Full Payment, Full Cash, or EMI Installment), luxury interior decorations, exterior body kits, Bi-LED lights & all BD digital payments."
+  />
+  <meta
+    name="keywords"
+    content="Candy AutoMart, MD Nayim Hossain, car accessories Bangladesh, car decoration BD, buy car Bangladesh, car EMI Bangladesh, ambient LED car, 7D car seat cover, car body kit"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Candy AutoMart — Cars, Car Accessories & Custom Decorations" />
+  <meta
+    property="og:description"
+    content="Owner: MD. Nayim Hossain | Call: 01642-470613 | All types of cars, interior/exterior decorations & BD digital payments."
+  />
+  <meta property="og:image" content="assets/photos/hero-banner-1.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "Candy AutoMart",
+    "description": "Cars For Sale, Car Accessories & Custom Car Decorations in Bangladesh.",
+    "telephone": "+8801642470613",
+    "email": "lifeleskiddo@gmail.com",
+    "founder": {
+      "@type": "Person",
+      "name": "MD. Nayim Hossain"
+    }
+  }
+  </script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Local Tailwind CSS + Theme Configuration -->
+  <script src="assets/vendor/tailwindcss.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            candy: {
+              DEFAULT: "#F85606",
+              dark: "#D94300",
+              light: "#FF7C3A",
+              soft: "#FFF2EB",
+            },
+            navy: {
+              DEFAULT: "#0F172A",
+              slate: "#1E293B",
+            },
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/tailwind-enhancements.css" />
+</head>
+<body class="bg-[#f4f5f8] text-gray-800 antialiased">
+  <div id="root"></div>
+
+  <!-- Local React 18, Babel JSX & Store Modules -->
+  <script src="assets/vendor/react.production.min.js"></script>
+  <script src="assets/vendor/react-dom.production.min.js"></script>
+  <script src="assets/vendor/babel.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/api.js"></script>
+  <script type="text/babel" src="js/app.jsx"></script>
+</body>
+</html>
