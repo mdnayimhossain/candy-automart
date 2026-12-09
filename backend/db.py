@@ -109,6 +109,17 @@ def init_db():
         )
     """)
 
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            phone TEXT NOT NULL UNIQUE,
+            email TEXT,
+            password_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+    """)
+
     conn.commit()
 
     # Seed store_settings if empty
@@ -510,3 +521,52 @@ def get_dashboard_stats():
         "totalProducts": products_count,
         "totalInquiries": inquiries_count,
     }
+
+
+def _hash_password(password: str) -> str:
+    import hashlib
+    salt = "candy_automart_2026"
+    return hashlib.sha256((salt + password).encode("utf-8")).hexdigest()
+
+
+def register_user(data: dict):
+    name = (data.get("name") or "").strip()
+    phone = (data.get("phone") or "").strip()
+    email = (data.get("email") or "").strip()
+    password = data.get("password") or ""
+    if not name or not phone or len(password) < 4:
+        raise ValueError("Name, phone, and password (min 4 chars) are required")
+
+    conn = get_connection()
+    existing = conn.execute("SELECT id FROM users WHERE phone = ?", (phone,)).fetchone()
+    if existing:
+        conn.close()
+        raise ValueError("An account with this phone number already exists")
+
+    created_at = time.strftime("%Y-%m-%d %H:%M")
+    cur = conn.execute(
+        "INSERT INTO users (name, phone, email, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+        (name, phone, email, _hash_password(password), created_at),
+    )
+    conn.commit()
+    user_id = cur.lastrowid
+    conn.close()
+    return {"id": user_id, "name": name, "phone": phone, "email": email}
+
+
+def login_user(data: dict):
+    phone = (data.get("phone") or "").strip()
+    password = data.get("password") or ""
+    if not phone or not password:
+        raise ValueError("Phone and password are required")
+
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT id, name, phone, email, password_hash FROM users WHERE phone = ?",
+        (phone,),
+    ).fetchone()
+    conn.close()
+    if not row or row["password_hash"] != _hash_password(password):
+        raise ValueError("Invalid phone number or password")
+
+    return {"id": row["id"], "name": row["name"], "phone": row["phone"], "email": row["email"]}

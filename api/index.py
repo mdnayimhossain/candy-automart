@@ -138,6 +138,20 @@ class handler(BaseHTTPRequestHandler):
             inquiry = db.create_inquiry(data)
             return self._send_json({"ok": True, "inquiry": inquiry}, 201)
 
+        if path == "/api/auth/register":
+            try:
+                user = db.register_user(data)
+                return self._send_json({"ok": True, "user": user}, 201)
+            except ValueError as e:
+                return self._send_json({"ok": False, "error": str(e)}, 400)
+
+        if path == "/api/auth/login":
+            try:
+                user = db.login_user(data)
+                return self._send_json({"ok": True, "user": user}, 200)
+            except ValueError as e:
+                return self._send_json({"ok": False, "error": str(e)}, 401)
+
         return self._send_json({"ok": False, "error": "Endpoint not found"}, 404)
 
     def do_PUT(self):

@@ -91,6 +91,13 @@ function CandyAutoMartApp() {
       return [];
     }
   });
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("candy_user") || "null");
+    } catch {
+      return null;
+    }
+  });
 
   // UI & Filter State
   const [activeCategory, setActiveCategory] = useState("all");
@@ -121,6 +128,7 @@ function CandyAutoMartApp() {
   const [inquiryDefaultItem, setInquiryDefaultItem] = useState("");
   const [contactOpen, setContactOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
   const [cartBadgePop, setCartBadgePop] = useState(false);
   const [toasts, setToasts] = useState([]);
@@ -386,6 +394,26 @@ function CandyAutoMartApp() {
             <button onClick={() => setAdminOpen(true)} className="px-2.5 py-1 rounded bg-candy/25 hover:bg-candy text-[#ffb189] hover:text-white font-bold transition whitespace-nowrap btn-ripple">
               <i className="fa-solid fa-screwdriver-wrench mr-1"></i>Owner Panel
             </button>
+            {currentUser ? (
+              <button
+                onClick={() => {
+                  setCurrentUser(null);
+                  localStorage.removeItem("candy_user");
+                  pushToast("Signed out successfully", "fa-right-from-bracket");
+                }}
+                className="px-2.5 py-1 rounded bg-white/10 hover:bg-red-500/80 text-white font-semibold transition whitespace-nowrap btn-ripple"
+                title="Click to Sign Out"
+              >
+                <i className="fa-solid fa-user-check mr-1 text-emerald-400"></i>{currentUser.name.split(" ")[0]} (Logout)
+              </button>
+            ) : (
+              <button
+                onClick={() => setAuthOpen(true)}
+                className="px-2.5 py-1 rounded bg-white/10 hover:bg-candy text-white font-semibold transition whitespace-nowrap btn-ripple"
+              >
+                <i className="fa-solid fa-user mr-1"></i>Sign In / Up
+              </button>
+            )}
             <div className="flex items-center gap-1.5 ml-1">
               <a href={storeConfig.whatsappUrl} target="_blank" rel="noopener noreferrer" className="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center text-xs anim-bounce" title="WhatsApp"><i className="fa-brands fa-whatsapp"></i></a>
               <a href={storeConfig.telegramUrl} target="_blank" rel="noopener noreferrer" className="w-6 h-6 rounded-full bg-[#229ED9] text-white flex items-center justify-center text-xs anim-bounce" title="Telegram"><i className="fa-brands fa-telegram"></i></a>
@@ -1414,6 +1442,22 @@ function CandyAutoMartApp() {
           categories={baseCatalog.categories}
           onSync={syncBackend}
           onClose={() => setAdminOpen(false)}
+          pushToast={pushToast}
+        />
+      )}
+
+      {/* Customer Sign In / Sign Up Modal */}
+      {authOpen && (
+        <AuthModal
+          backendOnline={backendOnline}
+          API={API}
+          onSuccess={(user) => {
+            setCurrentUser(user);
+            localStorage.setItem("candy_user", JSON.stringify(user));
+            setAuthOpen(false);
+            pushToast(`Welcome, ${user.name}!`);
+          }}
+          onClose={() => setAuthOpen(false)}
           pushToast={pushToast}
         />
       )}
@@ -2487,6 +2531,83 @@ function OwnerAdminModal({ backendOnline, API, storeConfig, categories, onSync, 
             )}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+function AuthModal({ backendOnline, API, onSuccess, onClose, pushToast }) {
+  const [mode, setMode] = useState("login");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      if (!backendOnline) {
+        onSuccess({ id: 1, name: name || "Customer", phone, email });
+        return;
+      }
+      const res =
+        mode === "register"
+          ? await API.registerUser({ name, phone, email, password })
+          : await API.loginUser({ phone, password });
+      onSuccess(res.user);
+    } catch (err) {
+      pushToast(err.message || "Authentication failed", "fa-triangle-exclamation");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div onClick={(e) => e.target === e.currentTarget && onClose()} className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-modal-pop">
+        <button onClick={onClose} className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-gray-100 hover:bg-candy hover:text-white transition">
+          <i className="fa-solid fa-xmark"></i>
+        </button>
+
+        <div className="flex gap-2 mb-4">
+          <button
+            type="button"
+            onClick={() => setMode("login")}
+            className={`flex-1 py-2 rounded-lg text-xs font-bold transition btn-ripple ${mode === "login" ? "bg-candy text-white" : "bg-slate-100 text-gray-700"}`}
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("register")}
+            className={`flex-1 py-2 rounded-lg text-xs font-bold transition btn-ripple ${mode === "register" ? "bg-candy text-white" : "bg-slate-100 text-gray-700"}`}
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <h2 className="text-lg font-extrabold text-navy mb-1">
+          {mode === "login" ? "Welcome Back to Candy AutoMart" : "Create Your Candy AutoMart Account"}
+        </h2>
+        <p className="text-xs text-gray-500 mb-4">
+          {mode === "login" ? "Sign in with your mobile number & password." : "Register to track orders & checkout faster."}
+        </p>
+
+        <form onSubmit={handleSubmit} className="space-y-3 text-xs">
+          {mode === "register" && (
+            <input type="text" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Full Name" className="w-full px-3 py-2.5 rounded-lg border border-gray-300 outline-none focus:border-candy" />
+          )}
+          <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="Mobile Number (e.g. 017XXXXXXXX)" className="w-full px-3 py-2.5 rounded-lg border border-gray-300 outline-none focus:border-candy" />
+          {mode === "register" && (
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email (Optional)" className="w-full px-3 py-2.5 rounded-lg border border-gray-300 outline-none focus:border-candy" />
+          )}
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={4} placeholder="Password (min 4 characters)" className="w-full px-3 py-2.5 rounded-lg border border-gray-300 outline-none focus:border-candy" />
+          <button type="submit" disabled={loading} className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ff7426] to-[#f85606] text-white font-bold btn-ripple disabled:opacity-60">
+            {loading ? "PLEASE WAIT..." : mode === "login" ? "SIGN IN" : "CREATE ACCOUNT"}
+          </button>
+        </form>
       </div>
     </div>
   );

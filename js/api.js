@@ -42,5 +42,9 @@ window.CANDY_API = (function () {
       request("/api/inquiries", { method: "POST", body: JSON.stringify(payload) }),
     getInquiries: () => request("/api/inquiries"),
     getStats: () => request("/api/stats"),
+    registerUser: (payload) =>
+      request("/api/auth/register", { method: "POST", body: JSON.stringify(payload) }),
+    loginUser: (payload) =>
+      request("/api/auth/login", { method: "POST", body: JSON.stringify(payload) }),
   };
 })();
