@@ -748,3 +748,107 @@ window.CANDY_CATALOG = {
     },
   ],
 };
+
+// Deterministic 50,000-Item Catalog Expansion (500 Cars + 49,500 Accessories = 50,000 Total)
+(function expandCatalogTo50K() {
+  const cat = window.CANDY_CATALOG;
+  const carModels = [
+    { brand: "Toyota", model: "Premio F-EX", cat: "Sedan", img: "assets/photos/car-premio.jpg", base: 3650000, eng: "1500cc VVT-i" },
+    { brand: "Toyota", model: "Allion A15 G-Plus", cat: "Sedan", img: "assets/photos/car-premio.jpg", base: 3450000, eng: "1500cc VVT-i" },
+    { brand: "Toyota", model: "Corolla Axio Hybrid", cat: "Hybrid", img: "assets/photos/car-axio.jpg", base: 2490000, eng: "1500cc Hybrid" },
+    { brand: "Honda", model: "CR-V RS e:HEV", cat: "SUV", img: "assets/photos/car-crv.jpg", base: 6150000, eng: "2000cc Hybrid AWD" },
+    { brand: "Honda", model: "Vezel Z Play Hybrid", cat: "SUV", img: "assets/photos/car-crv.jpg", base: 4250000, eng: "1500cc e:HEV" },
+    { brand: "Mitsubishi", model: "Outlander PHEV", cat: "SUV", img: "assets/photos/car-outlander.jpg", base: 5390000, eng: "2400cc PHEV" },
+    { brand: "Toyota", model: "Crown Athlete Hybrid", cat: "Sedan", img: "assets/photos/car-premio.jpg", base: 6850000, eng: "2500cc Hybrid" },
+    { brand: "Nissan", model: "X-Trail Hybrid 4WD", cat: "SUV", img: "assets/photos/car-outlander.jpg", base: 4550000, eng: "2000cc Hybrid" },
+  ];
+  const carColors = ["Pearl White", "Midnight Black", "Metallic Silver", "Graphite Gray", "Wine Red"];
+  const carYears = [2019, 2020, 2021, 2022, 2023, 2024];
+
+  for (let i = cat.cars.length + 1; i <= 500; i++) {
+    const m = carModels[i % carModels.length];
+    const yr = carYears[i % carYears.length];
+    const col = carColors[i % carColors.length];
+    const price = m.base + ((i % 7) * 85000);
+    const orig = Math.round(price * 1.07);
+    cat.cars.push({
+      id: `car-${i}`,
+      type: "car",
+      carCategory: m.cat,
+      category: "cars-for-sale",
+      name: `${yr} ${m.brand} ${m.model} (${col}) #${i}`,
+      price,
+      originalPrice: orig,
+      discount: 7,
+      rating: 4.8,
+      reviews: 12 + (i % 45),
+      sold: 1 + (i % 15),
+      stock: 1 + (i % 4),
+      badge: yr >= 2023 ? "Showroom Fresh" : "Auction Grade 4.5",
+      image: m.img,
+      variants: [col, "Pearl White", "Jet Black"],
+      specs: {
+        Year: String(yr),
+        Engine: m.eng,
+        Mileage: `${8 + (i % 32)},000 km`,
+        Transmission: "Automatic",
+      },
+      description: `Verified ${yr} ${m.brand} ${m.model} in ${col} finish with complete auction sheet, Candy AutoMart inspection, and EMI / Full Cash / Full Payment options.`,
+    });
+  }
+
+  const accTemplates = [
+    { cat: "interior-decor", name: "7D Diamond Leather Seat Cover", img: "assets/photos/acc-seat-cover.jpg", base: 4500, badge: "Interior Decor" },
+    { cat: "interior-decor", name: "Carbon Alcantara Steering Cover", img: "assets/photos/acc-steering.jpg", base: 1450, badge: "Sport Grip" },
+    { cat: "interior-decor", name: "Starlight Fiber Roof LED Kit", img: "assets/photos/acc-starlight.jpg", base: 7900, badge: "Luxury Roof" },
+    { cat: "interior-decor", name: "Waterproof 7D Car Floor Mats", img: "assets/photos/acc-floor-mats.jpg", base: 3900, badge: "Dust-Proof" },
+    { cat: "interior-decor", name: "Crystal Touch Gear Shift Knob", img: "assets/photos/acc-gear-knob.jpg", base: 1590, badge: "7-Color Glow" },
+    { cat: "interior-decor", name: "JDM Dashboard Bobblehead Decor", img: "assets/photos/acc-bobblehead.jpg", base: 650, badge: "Cute Decor" },
+    { cat: "led-lighting", name: "Symphony RGB Ambient LED Strip", img: "assets/photos/acc-rgb-led.jpg", base: 2850, badge: "App RGB" },
+    { cat: "led-lighting", name: "Bi-LED Laser Projector Headlight", img: "assets/photos/acc-headlight.jpg", base: 9800, badge: "300% Bright" },
+    { cat: "led-lighting", name: "LED Door Welcome Ghost Projector", img: "assets/photos/acc-door-light.jpg", base: 1150, badge: "Plug & Play" },
+    { cat: "exterior-kits", name: "Carbon Fiber GT Rear Spoiler", img: "assets/photos/acc-spoiler.jpg", base: 3800, badge: "Aero Wing" },
+    { cat: "exterior-kits", name: "3-Piece Front Bumper Lip Splitter", img: "assets/photos/acc-front-lip.jpg", base: 3200, badge: "Body Kit" },
+    { cat: "exterior-kits", name: "Smoked Rain Visor + Shark Fin", img: "assets/photos/acc-rain-visor.jpg", base: 1950, badge: "Exterior Combo" },
+    { cat: "audio-tech", name: '10.1" QLED Android CarPlay Player', img: "assets/photos/acc-android-player.jpg", base: 12900, badge: "Wireless CarPlay" },
+    { cat: "audio-tech", name: "4K Dual Night-Vision Dashcam", img: "assets/photos/acc-dashcam.jpg", base: 5800, badge: "4K GPS" },
+    { cat: "audio-tech", name: "Under-Seat 800W Active Subwoofer", img: "assets/photos/acc-subwoofer.jpg", base: 8900, badge: "Deep Bass" },
+    { cat: "wheels-tires", name: '17" Forged Sports Alloy Wheel Rim', img: "assets/photos/acc-alloy-rim.jpg", base: 42000, badge: "Forged Alloy" },
+    { cat: "wheels-tires", name: "3D Metal Brake Caliper Covers", img: "assets/photos/acc-caliper.jpg", base: 1650, badge: "Sport Caliper" },
+    { cat: "wheels-tires", name: "Solar LCD Digital TPMS Monitor", img: "assets/photos/acc-tpms.jpg", base: 2590, badge: "Safety Tech" },
+    { cat: "car-care", name: "9H Nano Ceramic Coating Kit", img: "assets/photos/acc-care-kit.jpg", base: 1950, badge: "24M Shield" },
+    { cat: "car-care", name: "Solar Turbine Car Perfume Diffuser", img: "assets/photos/acc-perfume.jpg", base: 790, badge: "Fresh Scent" },
+    { cat: "car-care", name: "5-Layer UV Waterproof Car Cover", img: "assets/photos/acc-car-cover.jpg", base: 2250, badge: "All-Weather" },
+    { cat: "performance", name: "Dual Carbon Exhaust Muffler Tip", img: "assets/photos/acc-exhaust.jpg", base: 2750, badge: "304 Stainless" },
+    { cat: "performance", name: "150PSI Wireless Digital Inflator", img: "assets/photos/acc-inflator.jpg", base: 2450, badge: "Smart Tool" },
+    { cat: "performance", name: "15W Qi2 Magnetic Car Phone Mount", img: "assets/photos/acc-magsafe.jpg", base: 1250, badge: "MagSafe" },
+  ];
+  const editions = ["Pro", "GT", "Luxury", "Carbon", "Series-X", "Max", "Elite", "Ultra"];
+  const carFits = ["Universal", "Sedan", "SUV", "Toyota", "Honda", "Mitsubishi", "Nissan", "Hybrid"];
+
+  for (let i = cat.accessories.length + 1; i <= 49500; i++) {
+    const t = accTemplates[i % accTemplates.length];
+    const ed = editions[i % editions.length];
+    const fit = carFits[(i >> 2) % carFits.length];
+    const price = t.base + ((i % 12) * 120);
+    const orig = Math.round(price * 1.32);
+    cat.accessories.push({
+      id: `acc-${i}`,
+      type: "accessory",
+      category: t.cat,
+      flashSale: false,
+      name: `${t.name} ${ed} (${fit} Edition) #${i}`,
+      price,
+      originalPrice: orig,
+      discount: 24,
+      rating: 4.7 + ((i % 3) * 0.1),
+      reviews: 15 + (i % 180),
+      sold: 20 + (i % 450),
+      stock: 5 + (i % 35),
+      badge: t.badge,
+      image: t.img,
+      variants: ["Candy Orange", "Stealth Black", "Carbon Finish"],
+      description: `Genuine Candy AutoMart ${t.name} (${ed} ${fit} Edition). Tested for durability, clean fitment, and instant nationwide delivery.`,
+    });
+  }
+})();

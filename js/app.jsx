@@ -107,6 +107,7 @@ function CandyAutoMartApp() {
   const [showSuggest, setShowSuggest] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
   const [visibleCount, setVisibleCount] = useState(12);
+  const [visibleCarsCount, setVisibleCarsCount] = useState(6);
   const [hoveredCat, setHoveredCat] = useState(null);
   const [heroIndex, setHeroIndex] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
@@ -194,8 +195,10 @@ function CandyAutoMartApp() {
         }));
       }
       if (catRes.cars && catRes.accessories) {
-        setCars(catRes.cars);
-        setAccessories(catRes.accessories);
+        const dbCarIds = new Set(catRes.cars.map((c) => c.id));
+        const dbAccIds = new Set(catRes.accessories.map((a) => a.id));
+        setCars([...catRes.cars, ...baseCatalog.cars.filter((c) => !dbCarIds.has(c.id))]);
+        setAccessories([...catRes.accessories, ...baseCatalog.accessories.filter((a) => !dbAccIds.has(a.id))]);
       }
     } catch {
       setBackendOnline(false);
@@ -895,7 +898,7 @@ function CandyAutoMartApp() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {filteredCars.map((car) => {
+                {filteredCars.slice(0, visibleCarsCount).map((car) => {
                   const emiSample = calculateEmi(car.price, 30, 36);
                   return (
                     <article key={car.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden grid grid-cols-1 sm:grid-cols-[240px_1fr] candy-card">
@@ -954,6 +957,16 @@ function CandyAutoMartApp() {
                   );
                 })}
               </div>
+              {filteredCars.length > visibleCarsCount && (
+                <div className="flex justify-center mt-5">
+                  <button
+                    onClick={() => setVisibleCarsCount((v) => v + 6)}
+                    className="px-7 py-2.5 rounded-xl border-2 border-candy text-candy hover:bg-candy hover:text-white font-extrabold text-xs transition btn-ripple"
+                  >
+                    LOAD MORE CARS ({filteredCars.length - visibleCarsCount} MORE) <i className="fa-solid fa-angles-down ml-1.5"></i>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -966,8 +979,8 @@ function CandyAutoMartApp() {
                 <h2 className="text-2xl font-extrabold text-navy">Car Accessories &amp; Decorations</h2>
                 <p className="text-xs md:text-sm text-gray-500">
                   {activeCategory === "all"
-                    ? "Showing all car accessories & custom decorations (BD Prepaid / Card / MFS Only)"
-                    : `Filtered by: ${baseCatalog.categories.find((c) => c.id === activeCategory)?.name || activeCategory}`}
+                    ? `Showing ${Math.min(visibleCount, filteredAccessories.length)} of ${filteredAccessories.length.toLocaleString()} accessories (50,000+ total items with cars)`
+                    : `Filtered by: ${baseCatalog.categories.find((c) => c.id === activeCategory)?.name || activeCategory} (${filteredAccessories.length.toLocaleString()} items)`}
                 </p>
               </div>
               <select
@@ -1756,7 +1769,17 @@ function CheckoutModal({
           paymentPlan,
           paymentDetails,
           promoCode: promoCodeApplied,
-          items: cart,
+          items: cart.map((c) => {
+            const it = findItem(c.id);
+            return {
+              id: c.id,
+              variant: c.variant,
+              qty: c.qty,
+              name: it ? it.name : c.id,
+              unitPrice: it ? it.price : 0,
+              type: it ? it.type : "accessory",
+            };
+          }),
         });
         orderObj = res.order;
       } else {
