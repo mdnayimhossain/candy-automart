@@ -130,7 +130,7 @@ def init_db():
             "ownerName": "MD. Nayim Hossain",
             "phoneDisplay": "01642-470613",
             "phoneRaw": "+8801642470613",
-            "email": "lifeleskiddo@gmail.com",
+            "email": "md.nayimhoosain.me.bd@gmail.com",
             "address": "",
             "facebookUrl": "",
             "instagramUrl": "",

@@ -14,11 +14,11 @@ window.CANDY_CONFIG = {
     phoneRaw: "+8801642470613",
     telHref: "tel:+8801642470613",
 
-    email: "lifeleskiddo@gmail.com",
+    email: "md.nayimhoosain.me.bd@gmail.com",
     // Opens Gmail compose directly in a new tab to send a message
     gmailComposeHref:
-      "https://mail.google.com/mail/?view=cm&fs=1&to=lifeleskiddo@gmail.com&su=Inquiry%20from%20Candy%20AutoMart",
-    mailtoHref: "mailto:lifeleskiddo@gmail.com",
+      "https://mail.google.com/mail/?view=cm&fs=1&to=md.nayimhoosain.me.bd@gmail.com&su=Inquiry%20from%20Candy%20AutoMart",
+    mailtoHref: "mailto:md.nayimhoosain.me.bd@gmail.com",
 
     // Address left blank intentionally — add your showroom address below when ready
     address: "",
